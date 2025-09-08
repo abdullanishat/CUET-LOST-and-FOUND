@@ -497,6 +497,7 @@ body {
     gap: 0.5rem;
     color: #5b0611;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s ease;
 }
 
