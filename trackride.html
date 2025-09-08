@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Ride - Vroom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+      <div class="container">
+          <div class="nav-brand">
+              <a href="index.html" class="logo">VR🏍M</a>
+          </div>
+          
+          <nav class="nav-menu">
+              <a href="postride.html" class="nav-link">📋 Post Ride</a>
+              <a href="findride.html" class="nav-link">🔍 Find Ride</a>
+              <a href="trackride.html" class="nav-link active">🧭 Track Ride</a>
+              <a href="aboutus.html" class="nav-link">🌐 About Us</a>
+          </nav>
+          
+          <div class="nav-actions">
+              <a href="login.html" class="nav-link">👤 Account</a>
+          </div>
+          
+          <div class="mobile-menu-btn">
+              <span></span>
+              <span></span>
+              <span></span>
+          </div>
+      </div>
+  </header>
+
+  <!-- Ride Details Section -->
+<section class="track-ride-section" style="padding-top:100px;">
+  <div class="container">
+    <h1>Ride Details</h1>
+    <div class="ride-card" style="margin-bottom:2rem;margin-top: 1rem;">
+      <div class="route">
+        <div class="departure">
+          <span class="label">From</span>
+          <span class="location" id="detail-from"></span>
+        </div>
+        <div class="route-line">
+          <span class="dot"></span>
+          <span class="line"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="destination">
+          <span class="label">To</span>
+          <span class="location" id="detail-to"></span>
+        </div>
+      </div>
+
+      <div class="ride-details" style="margin-top:1rem;">
+        <div class="detail">
+          <span class="label">Date</span>
+          <span class="value" id="detail-date"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Time</span>
+          <span class="value" id="detail-time"></span>
+        </div>
+        <div class="detail">
+          <span class="label">Vehicle</span>
+          <span class="value" id="detail-vehicle"></span>
+        </div>
+        <div class="detail" style="grid-column:1/-1;">
+          <span class="label">Notes</span>
+          <span class="value" id="detail-notes"></span>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+<!--View request section-->
+    <section class="view-requests">
+        <div class="container">
+    <h2>View Requests</h2>
+
+    <div class="request-card">
+        <span class="request-id">Request #101</span>
+        <button class="accept-btn"><span class="tick">✔</span> Accept</button>
+    </div>
+
+    <div class="request-card">
+        <span class="request-id">Request #102</span>
+        <button class="accept-btn"><span class="tick">✔</span> Accept</button>
+    </div>
+
+    <div class="request-card">
+        <span class="request-id">Request #103</span>
+        <button class="accept-btn"><span class="tick">✔</span> Accept</button>
+    </div>
+    </div>
+</section>
+
+
+
+  <script>
+    // Read ride details from URL
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('detail-from').textContent = params.get('from') || '-';
+    document.getElementById('detail-to').textContent = params.get('to') || '-';
+    document.getElementById('detail-date').textContent = params.get('date') || '-';
+    document.getElementById('detail-time').textContent = params.get('time') || '-';
+    document.getElementById('detail-vehicle').textContent = params.get('vehicle') || '-';
+    document.getElementById('detail-notes').textContent = params.get('notes') || '-';
+  </script>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Vroom</h3>
+                    <p>Making travel affordable and accessible for everyone in Bangladesh.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Ride</h4>
+                        <a href="#">Find Ride</a>
+                        <a href="#">Post Ride</a>
+                        <a href="#">Track Ride</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Others</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Account</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

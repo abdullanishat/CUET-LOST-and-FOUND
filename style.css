@@ -531,9 +531,8 @@ body {
 }
 
 .ride-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(91, 6, 17, 0.15);
-    border-color: #5b0611;
+    border-color: #5b0611; /* highlight color */
+    transform: scale(1.01); /* slightly enlarge */
 }
 
 .route {
@@ -1139,4 +1138,66 @@ body {
 .team-member p {
     font-size: 1rem;
     color: #4e342e;
+}
+
+/*track ride*/
+.track-ride-section {
+    padding-top: 120px !important; /* ensures it clears the fixed header */
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+    min-height: calc(100vh - 70px);
+    background: #f7f3ef; /* optional */
+}
+
+.view-requests {
+    margin-top: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.request-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s, transform 0.2s;
+}
+
+.request-card:hover {
+    border-color: #5b0611; /* highlight border on hover */
+}
+
+.request-id {
+    font-weight: 500;
+    color: #333;
+    font-size: 1rem;
+}
+
+.accept-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #5b0611;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.accept-btn:hover {
+    background: #7a0817;
+    transform: scale(1.05);
+}
+
+.accept-btn .tick {
+    font-size: 1.1rem;
 }
