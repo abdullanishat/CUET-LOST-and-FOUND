@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Sign Up - Vroom</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    .auth-section {
+        padding: 120px 0 3rem;
+    }
+    .auth-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .auth-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .auth-header h2 {
+        margin-bottom: 0.5rem;
+    }
+    .auth-header p {
+        margin-bottom: 1.5rem;
+        color: #555;
+    }
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 0.5rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+    .radio-group {
+        display: flex;
+        gap: 1rem;
+    }
+    .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    .btn-primary {
+        width: 100%;
+        padding: 0.7rem;
+        background: #5b0611;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 1rem;
+    }
+    .btn-primary:hover {
+        background: #7a0a19;
+    }
+    .rider-specific-fields {
+        display: block;
+    }
+</style>
+</head>
+<body>
+<!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">VR🏍M</a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="postride.html" class="nav-link">📋 Post Ride</a>
+                <a href="findride.html" class="nav-link">🔍 Find Ride</a>
+                <a href="trackride.html" class="nav-link">🧭 Track Ride</a>
+                <a href="aboutus.html" class="nav-link">🌐 About Us</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="login.html" class="nav-link">👤 Account</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Join Vroom</h2>
+                    <p>Create your account to start sharing rides</p>
+                </div>
+
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+880 1XXX-XXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nid">Bangladeshi NID</label>
+                        <input type="text" id="nid" name="nid" placeholder="Enter your NID number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>User Type</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="rider" name="userType" value="rider" checked>
+                                <label for="rider">Rider (I drive)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="passenger" name="userType" value="passenger">
+                                <label for="passenger">Passenger (I ride)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rider-specific-fields" id="riderFields">
+                        <div class="form-group">
+                            <label for="motorcycleReg">Motorcycle Registration Number</label>
+                            <input type="text" id="motorcycleReg" name="motorcycleReg" placeholder="Enter registration number">
+                        </div>
+                        <div class="form-group">
+                            <label for="motorcycleDocs">Motorcycle Documents</label>
+                            <input type="file" id="motorcycleDocs" name="motorcycleDocs" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+
+                <div class="auth-footer" style="margin-top:1rem;">
+                    <p>Already have an account? <a href="login.html">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Toggle Rider-specific fields
+    const riderRadio = document.getElementById('rider');
+    const passengerRadio = document.getElementById('passenger');
+    const riderFields = document.getElementById('riderFields');
+
+    riderRadio.addEventListener('change', () => {
+        riderFields.style.display = 'block';
+    });
+    passengerRadio.addEventListener('change', () => {
+        riderFields.style.display = 'none';
+    });
+
+    // Form submit: redirect to dashboard for now
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        // Here you can handle validation / backend API
+        window.location.href = 'dashboard.html';
+    });
+</script>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Vroom</h3>
+                    <p>Making travel affordable and accessible for everyone in Bangladesh.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Ride</h4>
+                        <a href="#">Find Ride</a>
+                        <a href="#">Post Ride</a>
+                        <a href="#">Track Ride</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Others</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Account</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vroom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
