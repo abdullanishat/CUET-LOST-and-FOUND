@@ -3,67 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login / Sign Up - Vroom</title>
+<title>My Account - Vroom</title>
 <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-    .auth-section {
-        padding: 120px 0 3rem;
-    }
-    .auth-container {
-        max-width: 500px;
-        margin: 0 auto;
-    }
-    .auth-card {
-        background: #fff;
-        border-radius: 10px;
-        padding: 2rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .auth-header h2 {
-        margin-bottom: 0.5rem;
-    }
-    .auth-header p {
-        margin-bottom: 1.5rem;
-        color: #555;
-    }
-    .form-group {
-        margin-bottom: 1rem;
-    }
-    .form-group input, .form-group select {
-        width: 100%;
-        padding: 0.5rem;
-        border-radius: 6px;
-        border: 1px solid #ccc;
-    }
-    .radio-group {
-        display: flex;
-        gap: 1rem;
-    }
-    .radio-option {
-        display: flex;
-        align-items: center;
-        gap: 0.3rem;
-    }
-    .btn-primary {
-        width: 100%;
-        padding: 0.7rem;
-        background: #5b0611;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        margin-top: 1rem;
-    }
-    .btn-primary:hover {
-        background: #7a0a19;
-    }
-    .rider-specific-fields {
-        display: block;
-    }
+  body { font-family: 'Inter', sans-serif; background: #f7f7f7; margin: 0; }
+  
+  .account-section { padding: 120px 1rem 3rem; max-width: 1000px; margin: 0 auto; }
+  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .card { background: #fff; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer;border: 1px solid #ddd; transition: all 0.3s; }
+  .card:hover { border-color: #8b0a1a;transform: scale(1.02); }
+  .card h3 { margin-bottom: 0.5rem; color: #5b0611; }
+  .card p { color: #555; font-size: 0.9rem; }
+
 </style>
 </head>
 <body>
+
 <!-- Header -->
     <header class="header">
         <div class="container">
@@ -79,7 +34,7 @@
             </nav>
             
             <div class="nav-actions">
-                <a href="login.html" class="nav-link">👤 Account</a>
+                <a href="login.html" class="nav-link active">👤 Account</a>
             </div>
             
             <!-- Mobile Menu Button -->
@@ -91,99 +46,81 @@
         </div>
     </header>
 
-<section class="auth-section">
-    <div class="container">
-        <div class="auth-container">
-            <div class="auth-card">
-                <div class="auth-header">
-                    <h2>Join Vroom</h2>
-                    <p>Create your account to start sharing rides</p>
-                </div>
+<section class="account-section">
+  <h2 style="text-align:center; margin-bottom:2rem;">My Account</h2>
 
-                <form class="auth-form" id="signupForm">
-                    <div class="form-group">
-                        <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName" name="fullName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+880 1XXX-XXXXXX" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="nid">Bangladeshi NID</label>
-                        <input type="text" id="nid" name="nid" placeholder="Enter your NID number" required>
-                    </div>
-                    <div class="form-group">
-                        <label>User Type</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" id="rider" name="userType" value="rider" checked>
-                                <label for="rider">Rider (I drive)</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" id="passenger" name="userType" value="passenger">
-                                <label for="passenger">Passenger (I ride)</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rider-specific-fields" id="riderFields">
-                        <div class="form-group">
-                            <label for="motorcycleReg">Motorcycle Registration Number</label>
-                            <input type="text" id="motorcycleReg" name="motorcycleReg" placeholder="Enter registration number">
-                        </div>
-                        <div class="form-group">
-                            <label for="motorcycleDocs">Motorcycle Documents</label>
-                            <input type="file" id="motorcycleDocs" name="motorcycleDocs" accept=".pdf,.jpg,.jpeg,.png" multiple>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" required>
-                    </div>
-
-                    <button type="submit" class="btn-primary">Create Account</button>
-                </form>
-
-                <div class="auth-footer" style="margin-top:1rem;">
-                    <p>Already have an account? <a href="login.html">Sign in</a></p>
-                </div>
-            </div>
-        </div>
+  <div class="dashboard-grid">
+    <div class="card" id="personalInfo">
+      <h3>Personal Info</h3>
+      <p>View and edit your personal details</p>
     </div>
+
+    <div class="card" id="vehicleInfo">
+      <h3>Vehicle Info</h3>
+      <p>View your registered vehicles</p>
+    </div>
+
+    <div class="card" id="registerVehicle">
+      <h3>Register a New Vehicle</h3>
+      <p>Add a new vehicle to your account</p>
+    </div>
+
+    <div class="card" id="ridePosts">
+      <h3>All Ride Posts</h3>
+      <p>See all your posted rides</p>
+    </div>
+
+    <div class="card" id="rideRequests">
+      <h3>All Ride Requests</h3>
+      <p>Check all ride requests you received</p>
+    </div>
+
+    <div class="card" id="logout">
+      <h3>Logout</h3>
+      <p>Sign out from your account</p>
+    </div>
+  </div>
 </section>
 
 <script>
-    // Toggle Rider-specific fields
-    const riderRadio = document.getElementById('rider');
-    const passengerRadio = document.getElementById('passenger');
-    const riderFields = document.getElementById('riderFields');
+  // Check if user is logged in
+  /*
+  const user = JSON.parse(localStorage.getItem('user')) || null;
+  if (!user) {
+    window.location.href = 'login.html';
+  }
+    */
+  document.getElementById('personalInfo').addEventListener('click', () => {
+    //alert('Personal Info clicked!');
+    // Or redirect: window.location.href = 'personal_info.html';
+    window.location.href = 'personalinfo.html';
+  });
 
-    riderRadio.addEventListener('change', () => {
-        riderFields.style.display = 'block';
-    });
-    passengerRadio.addEventListener('change', () => {
-        riderFields.style.display = 'none';
-    });
+  document.getElementById('vehicleInfo').addEventListener('click', () => {
+    //alert('Vehicle Info clicked!');
+    window.location.href = 'vehicleinfo.html';
+  });
 
-    // Form submit: redirect to dashboard for now
-    document.getElementById('signupForm').addEventListener('submit', function(e){
-        e.preventDefault();
-        // Here you can handle validation / backend API
-        window.location.href = 'dashboard.html';
-    });
+  document.getElementById('registerVehicle').addEventListener('click', () => {
+    //alert('Register Vehicle clicked!');
+    window.location.href = 'register.html';
+  });
+
+  document.getElementById('ridePosts').addEventListener('click', () => {
+    alert('All Ride Posts clicked!');
+  });
+
+  document.getElementById('rideRequests').addEventListener('click', () => {
+    alert('All Ride Requests clicked!');
+  });
+
+  document.getElementById('logout').addEventListener('click', () => {
+    localStorage.removeItem('user');
+    window.location.href = 'login.html';
+  });
 </script>
 
-<!-- Footer -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
