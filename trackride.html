@@ -100,15 +100,34 @@
 
 
   <script>
-    // Read ride details from URL
+    // Get ride details from URL
     const params = new URLSearchParams(window.location.search);
-    document.getElementById('detail-from').textContent = params.get('from') || '-';
-    document.getElementById('detail-to').textContent = params.get('to') || '-';
-    document.getElementById('detail-date').textContent = params.get('date') || '-';
-    document.getElementById('detail-time').textContent = params.get('time') || '-';
-    document.getElementById('detail-vehicle').textContent = params.get('vehicle') || '-';
-    document.getElementById('detail-notes').textContent = params.get('notes') || '-';
-  </script>
+    const rideDetails = {
+        from: params.get('from') || '-',
+        to: params.get('to') || '-',
+        date: params.get('date') || '-',
+        time: params.get('time') || '-',
+        vehicle: params.get('vehicle') || '-',
+        notes: params.get('notes') || '-'
+    };
+
+    // Populate ride details
+    document.getElementById('detail-from').textContent = rideDetails.from;
+    document.getElementById('detail-to').textContent = rideDetails.to;
+    document.getElementById('detail-date').textContent = rideDetails.date;
+    document.getElementById('detail-time').textContent = rideDetails.time;
+    document.getElementById('detail-vehicle').textContent = rideDetails.vehicle;
+    document.getElementById('detail-notes').textContent = rideDetails.notes;
+
+    // Accept button click → redirect to confirmrequest.html with ride details
+    document.querySelectorAll('.accept-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const requestId = btn.dataset.request;
+            const query = new URLSearchParams({...rideDetails, requestId}).toString();
+            window.location.href = 'confirm.html?' + query;
+        });
+    });
+</script>
 
   <!-- Footer -->
     <footer class="footer">

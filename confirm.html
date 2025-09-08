@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Request - Vroom</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .info-section {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .info-card {
+      flex: 1 1 45%;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .info-card h2 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      color: #333;
+    }
+    .contact-card p {
+      margin: 0.5rem 0;
+    }
+    .payment-form .form-group {
+      margin-bottom: 1rem;
+    }
+    .payment-form select,
+    .payment-form input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .btn-primary {
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      background: #5b0611;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover {
+      background: #7a0a19;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+      <div class="container">
+          <div class="nav-brand">
+              <a href="index.html" class="logo">VR🏍M</a>
+          </div>
+          
+          <nav class="nav-menu">
+              <a href="postride.html" class="nav-link">📋 Post Ride</a>
+              <a href="findride.html" class="nav-link">🔍 Find Ride</a>
+              <a href="trackride.html" class="nav-link">🧭 Track Ride</a>
+              <a href="aboutus.html" class="nav-link">🌐 About Us</a>
+          </nav>
+          
+          <div class="nav-actions">
+              <a href="login.html" class="nav-link">👤 Account</a>
+          </div>
+      </div>
+  </header>
+
+  <!-- Ride Details Section -->
+  <section class="track-ride-section" style="padding-top:100px;">
+    <div class="container">
+      <h1>Ride Details</h1>
+      <div class="ride-card" style="margin-bottom:2rem;margin-top: 1rem;">
+        <div class="route">
+          <div class="departure">
+            <span class="label">From</span>
+            <span class="location" id="detail-from"></span>
+          </div>
+          <div class="route-line">
+            <span class="dot"></span>
+            <span class="line"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="destination">
+            <span class="label">To</span>
+            <span class="location" id="detail-to"></span>
+          </div>
+        </div>
+
+        <div class="ride-details" style="margin-top:1rem;">
+          <div class="detail">
+            <span class="label">Date</span>
+            <span class="value" id="detail-date"></span>
+          </div>
+          <div class="detail">
+            <span class="label">Time</span>
+            <span class="value" id="detail-time"></span>
+          </div>
+          <div class="detail">
+            <span class="label">Vehicle</span>
+            <span class="value" id="detail-vehicle"></span>
+          </div>
+          <div class="detail" style="grid-column:1/-1;">
+            <span class="label">Notes</span>
+            <span class="value" id="detail-notes"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-side Contact & Payment -->
+      <div class="info-section">
+        <!-- Contact Info Card -->
+        <div class="info-card contact-card">
+          <h2>Contact Info</h2>
+          <p><strong>Name:</strong> Rahim Uddin</p>
+          <p><strong>Mobile:</strong> 017XXXXXXXX</p>
+        </div>
+
+        <!-- Payment Info Card -->
+        <div class="info-card">
+          <h2>Payment Info</h2>
+          <form class="payment-form">
+            <div class="form-group">
+              <label for="payment">Payment Method</label>
+              <select id="payment" name="payment" required>
+                <option value="" disabled selected>Select payment method</option>
+                <option value="cash">Cash</option>
+                <option value="mobile">Mobile Banking</option>
+                <option value="other">Others</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="transaction-box" style="display:none;">
+              <label for="transaction">Transaction ID</label>
+              <input type="text" id="transaction" name="transaction" placeholder="Enter transaction ID">
+            </div>
+
+            <button type="button" class="btn-primary" id="confirm-payment">Confirm Payment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Fill ride details from URL
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('detail-from').textContent = params.get('from') || '-';
+    document.getElementById('detail-to').textContent = params.get('to') || '-';
+    document.getElementById('detail-date').textContent = params.get('date') || '-';
+    document.getElementById('detail-time').textContent = params.get('time') || '-';
+    document.getElementById('detail-vehicle').textContent = params.get('vehicle') || '-';
+    document.getElementById('detail-notes').textContent = params.get('notes') || '-';
+
+    // Show transaction ID only for mobile banking
+    document.getElementById('payment').addEventListener('change', function() {
+      const transactionBox = document.getElementById('transaction-box');
+      transactionBox.style.display = this.value === 'mobile' ? 'block' : 'none';
+    });
+
+    // Redirect back to Post Ride on confirm
+    document.getElementById('confirm-payment').addEventListener('click', function() {
+      window.location.href = 'index.html';
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="footer">
+      <div class="container">
+          <div class="footer-content">
+              <div class="footer-brand">
+                  <h3>Vroom</h3>
+                  <p>Making travel affordable and accessible for everyone in Bangladesh.</p>
+              </div>
+              <div class="footer-links">
+                  <div class="footer-column">
+                      <h4>Ride</h4>
+                      <a href="#">Find Ride</a>
+                      <a href="#">Post Ride</a>
+                      <a href="#">Track Ride</a>
+                  </div>
+                  <div class="footer-column">
+                      <h4>Others</h4>
+                      <a href="#">About Us</a>
+                      <a href="#">Account</a>
+                  </div>
+              </div>
+          </div>
+          <div class="footer-bottom">
+              <p>&copy; 2025 Vroom. All rights reserved.</p>
+          </div>
+      </div>
+  </footer>
+</body>
+</html>
