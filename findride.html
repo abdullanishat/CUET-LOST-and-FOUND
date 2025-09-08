@@ -164,6 +164,13 @@
 .request-btn.cancel:hover {
   background: #888;
 }
+
+.rides-header{
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  margin-bottom:1.5rem;
+}
   </style>
 </head>
 <body>
@@ -194,7 +201,10 @@
   </header>
 
   <section class="rides-section container">
-    <button class="open-search-btn" id="openSearchBtn">Search Rides</button>
+    <div class="rides-header">
+  <h1>Available Rides</h1>
+  <button class="open-search-btn" id="openSearchBtn">Search Rides</button>
+</div>
 
     <!-- Search menu -->
     <div class="search-menu" id="searchMenu">
