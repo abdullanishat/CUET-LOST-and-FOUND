@@ -126,6 +126,11 @@
       margin-bottom: 2rem;
     }
 
+    .open-search-btn:hover {
+  background: #5b0611; /* darker shade */
+  transform: scale(1.03); /* subtle zoom */
+}
+
     /* Overlay */
     .overlay {
   position: fixed;
@@ -150,6 +155,15 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Optional: style for cancel button */
+.request-btn.cancel {
+  background: #aaa;
+}
+
+.request-btn.cancel:hover {
+  background: #888;
+}
   </style>
 </head>
 <body>
@@ -285,6 +299,21 @@
       searchMenu.classList.remove('active');
       overlay.classList.remove('active');
     });
-  </script>
+
+    // ---------- Request/Cancel toggle ----------
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('request-btn')) {
+        const btn = e.target;
+        if (btn.classList.contains('cancel')) {
+          btn.textContent = 'Request';
+          btn.classList.remove('cancel');
+        } else {
+          btn.textContent = 'Cancel';
+          btn.classList.add('cancel');
+        }
+      }
+    });
+</script>
+
 </body>
 </html>
