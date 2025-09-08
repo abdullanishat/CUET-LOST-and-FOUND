@@ -1,0 +1,116 @@
+<!--dashboard-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Vroom</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">Vroom</a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="postride.html" class="nav-link">Post Ride</a>
+                <a href="findride.html" class="nav-link">Find Ride</a>
+                <a href="#" class="nav-link">About Us</a>
+                <a href="#" class="nav-link">Offers</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="#" class="nav-link">Help</a>
+                <div class="user-menu">
+                    <span class="username">Syed Juman</span>
+                    <a href="login.html" class="btn-secondary">Logout</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome to Vroom</h1>
+                <p>What would you like to do today?</p>
+            </div>
+            
+            <div class="dashboard-actions">
+                <div class="action-card post-ride">
+                    <div class="card-icon">🚗</div>
+                    <div class="card-content">
+                        <h3>Post a Ride</h3>
+                        <p>Share your ride and help others reach their destination</p>
+                            <div class="card-button">
+                                <a href="postride.html" class="btn-secondary">
+                            <span>Get Started</span>
+                            <div class="arrow">→</div>
+                                </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-card find-ride">
+                    <div class="card-icon">🔍</div>
+                    <div class="card-content">
+                        <h3>Find a Ride</h3>
+                        <p>Search for available rides to your destination</p>
+                        <div class="card-button">
+                            <a href="findride.html" class="btn-secondary">
+                            <span>Search Now</span>
+                            <div class="arrow">→</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div class="activity-content">
+                            <h4>Ride Completed</h4>
+                            <p>Dhaka to Chittagong • Jan 10, 2025</p>
+                        </div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">📅</div>
+                        <div class="activity-content">
+                            <h4>Ride Booked</h4>
+                            <p>Sylhet to Dhaka • Jan 16, 2025</p>
+                        </div>
+                        <div class="activity-time">1 week ago</div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon">⭐</div>
+                        <div class="activity-content">
+                            <h4>Received Rating</h4>
+                            <p>5 stars from passenger</p>
+                        </div>
+                        <div class="activity-time">2 weeks ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

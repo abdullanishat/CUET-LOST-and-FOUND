@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find a Ride - Vroom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="index.html" class="logo">Vroom</a>
+      </div>
+      <nav class="nav-menu">
+        <a href="postride.html" class="nav-link">Post Ride</a>
+        <a href="findride.html" class="nav-link active">Find Ride</a>
+        <a href="#" class="nav-link">About Us</a>
+        <a href="#" class="nav-link">Offers</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="username">Syed Juman</span>
+        <a href="login.html" class="btn-secondary">Logout</a>
+      </div>
+      <div style="clear:both;"></div>
+    </div>
+  </header>
+
+  <!-- Find Ride Form -->
+  <section class="find-ride-section">
+    <div class="container">
+      <h1>Find a Ride</h1>
+      <p>Search for available rides to your destination.</p>
+
+      <form id="findRideForm" class="find-ride-form" action="javascript:void(0);">
+        <div class="form-group">
+          <label for="from">From</label>
+          <select id="from" name="from" required>
+            <option value="" disabled selected>Select departure city</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Chittagong">Chittagong</option>
+            <option value="Sylhet">Sylhet</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Barisal">Barisal</option>
+            <option value="Rangpur">Rangpur</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="to">To</label>
+          <select id="to" name="to" required>
+            <option value="" disabled selected>Select destination city</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Chittagong">Chittagong</option>
+            <option value="Sylhet">Sylhet</option>
+            <option value="Rajshahi">Rajshahi</option>
+            <option value="Khulna">Khulna</option>
+            <option value="Barisal">Barisal</option>
+            <option value="Rangpur">Rangpur</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Search Rides</button>
+      </form>
+
+      <!-- Results will appear here -->
+      <div class="results" id="results"></div>
+    </div>
+  </section>
+
+  <script>
+    // Demo data: example rides
+    const rides = [
+      {
+        from: 'Dhaka',
+        to: 'Chittagong',
+        date: '2025-01-16',
+        time: '09:00',
+        vehicle: 'Car',
+        notes: 'No smoking in the car',
+        driver: 'Syed Juman'
+      },
+      {
+        from: 'Sylhet',
+        to: 'Dhaka',
+        date: '2025-01-16',
+        time: '14:30',
+        vehicle: 'Microbus',
+        notes: 'Comfortable seats, AC available',
+        driver: 'Ayesha Khan'
+      },
+      {
+        from: 'Rajshahi',
+        to: 'Khulna',
+        date: '2025-01-18',
+        time: '06:00',
+        vehicle: 'SUV',
+        notes: '',
+        driver: 'Rafiq Hasan'
+      }
+    ];
+
+    const form = document.getElementById('findRideForm');
+    const resultsContainer = document.getElementById('results');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const from = form.from.value;
+      const to = form.to.value;
+      const date = form.date.value;
+
+      // Clear previous results
+      resultsContainer.innerHTML = '';
+
+      // Filter rides based on user input
+      const matchedRides = rides.filter(ride =>
+        ride.from === from && ride.to === to && ride.date === date
+      );
+
+      if (matchedRides.length === 0) {
+        resultsContainer.innerHTML = '<p>No rides found for your criteria.</p>';
+        return;
+      }
+
+      // Show matched rides
+      matchedRides.forEach(ride => {
+        const rideCard = document.createElement('div');
+        rideCard.className = 'ride-card';
+
+        rideCard.innerHTML = `
+          <h3>${ride.from} → ${ride.to}</h3>
+          <p><strong>Date:</strong> ${ride.date}</p>
+          <p><strong>Time:</strong> ${ride.time}</p>
+          <p><strong>Vehicle:</strong> ${ride.vehicle}</p>
+          <p><strong>Driver:</strong> ${ride.driver}</p>
+          <p><em>${ride.notes}</em></p>
+        `;
+
+        resultsContainer.appendChild(rideCard);
+      });
+    });
+  </script>
+
+</body>
+</html>
