@@ -3,6 +3,8 @@ body {
     background-color: #f7f3ef;
     color: #4e342e;
 }
+
+/*header*/
 .header {
     background: linear-gradient(135deg, #bca18c 0%, #e7d7c9 100%);
     box-shadow: 0 2px 8px rgba(188, 161, 140, 0.08);
@@ -451,7 +453,7 @@ body {
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: 3rem;
     font-weight: 700;
     margin-bottom: 1rem;
     line-height: 1.2;
@@ -958,7 +960,7 @@ body {
     }
     
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
     
     .hero-buttons {
