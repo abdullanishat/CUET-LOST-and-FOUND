@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find An Item - L&F</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">L&F</a>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="postride.html" class="nav-link">📋 Post Item</a>
+                <a href="findride.html" class="nav-link">🔍 Find Item</a>
+          
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="aboutus.html" class="nav-link">🌐 About Us</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="mobile-menu-btn">
+                <a href="aboutus.html" class="nav-link">🌐 About Us</a>
+            </div>
+        </div>
+    </header>
+
+  <section class="rides-section container">
+    <div class="rides-header">
+  <h1>Found Items</h1>
+  <button class="open-search-btn" id="openSearchBtn">Search Items</button>
+</div>
+
+    <!-- Search menu -->
+    <div class="search-menu" id="searchMenu">
+      <h3>Search Items</h3>
+      <label for="search-from">Item</label>
+      <input
+        type="text"
+        id="search-from"
+        placeholder="What You Lost?"
+      />
+
+      <label for="search-to">Location</label>
+      <input
+        type="text"
+        id="search-to"
+        placeholder="Where You Lost?"
+      />
+
+      <label for="search-date">Date</label>
+      <input type="date" id="search-date" placeholder="When You Lost?"/>
+
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Available rides -->
+    <div class="rides-grid" id="ridesGrid">
+      <!-- Ride cards inserted via JS -->
+    </div>
+  </section>
+
+  <script src="../js/findride.js"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>L&F</h3>
+                    <p>Every Lost Thing Will Be Found!</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Item</h4>
+                        <a href="findride.html">Find Item</a>
+                        <a href="postride.html">Post Item</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Others</h4>
+                        <a href="aboutus.html">About Us</a>
+                
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 L&F. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

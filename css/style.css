@@ -174,7 +174,7 @@ body {
 .hero {
     background: linear-gradient(135deg, #fbeaec 0%, #f7d9d9 100%);
     color: #4a2328;
-    padding: 8rem 0 4rem;
+    padding: 14rem 0 12rem;
     text-align: center;
     overflow: hidden;
     position: relative;
@@ -541,6 +541,7 @@ body {
 }
 
 .post-ride-form select,
+.post-ride-form input[type="text"],
 .post-ride-form input[type="date"],
 .post-ride-form input[type="time"],
 .post-ride-form textarea {
@@ -680,5 +681,203 @@ body {
 
     .team-member {
         max-width: 150px;
+    }
+}
+
+/* Additional styles for search and info sections */
+.info-section {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    flex: 1 1 45%;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.info-card h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #333;
+}
+
+.contact-card p {
+    margin: 0.5rem 0;
+}
+
+.payment-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.payment-form select,
+.payment-form input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Search styles */
+.rides-section {
+    padding: 130px 0 3rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.rides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    justify-content: start;
+}
+
+.ride-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.ride-card:hover {
+    border-color: #8b0a1a;
+    transform: scale(1.02);
+}
+
+.ride-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #5b0611;
+}
+
+.ride-card p {
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.request-btn {
+    background: #8b0a1a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 0.5rem;
+}
+
+.request-btn:hover {
+    background: #5b0611;
+}
+
+.request-btn.cancel {
+    background: #aaa;
+}
+
+.request-btn.cancel:hover {
+    background: #888;
+}
+
+.search-menu {
+    position: fixed;
+    top: 80px;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background: #f3e9ec;
+    padding: 2rem 1rem;
+    transition: left 0.3s ease;
+    z-index: 2000;
+}
+
+.search-menu.active {
+    left: 0;
+}
+
+.search-menu h3 {
+    margin-bottom: 1rem;
+    color: #8b0a1a;
+}
+
+.search-menu label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: #5b0611;
+}
+
+.search-menu select,
+.search-menu input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.search-menu button {
+    background: #8b0a1a;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-menu button:hover {
+    background: #5b0611;
+}
+
+.open-search-btn {
+    background: #8b0a1a;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 2rem;
+}
+
+.open-search-btn:hover {
+    background: #5b0611;
+    transform: scale(1.03);
+}
+
+.overlay {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1500;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.rides-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .rides-grid {
+        grid-template-columns: 1fr;
     }
 }
